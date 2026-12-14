@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModuMath — Comprehensive User Manual & Academic Field Guide</title>
+    <style>
+        :root {
+            --primary: #5E35B1;
+            --primary-light: #7E57C2;
+            --primary-dark: #311B92;
+            --accent: #00E5FF;
+            --bg: #0F0C1B;
+            --surface: #1A162B;
+            --surface-card: #241F3A;
+            --text-main: #FFFFFF;
+            --text-muted: #B3B0C8;
+            --border: #362F52;
+            --success: #00E676;
+            --warning: #FFD600;
+            --error: #FF5252;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --primary: #5E35B1;
+                --primary-light: #7E57C2;
+                --primary-dark: #311B92;
+                --accent: #0091EA;
+                --bg: #F5F3FA;
+                --surface: #FFFFFF;
+                --surface-card: #EDE9F6;
+                --text-main: #1D1A27;
+                --text-muted: #5C586E;
+                --border: #D8D2E8;
+                --success: #2E7D32;
+                --warning: #F57F17;
+                --error: #D32F2F;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.65;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        header {
+            text-align: center;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #FFF;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+            color: var(--text-main);
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .meta-info {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            color: var(--primary-light);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+            margin-top: 50px;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin-top: 26px;
+            color: var(--text-main);
+        }
+
+        p, li {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        strong {
+            color: var(--text-main);
+        }
+
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        .formula-box {
+            background-color: var(--surface-card);
+            border-left: 5px solid var(--primary);
+            padding: 16px 20px;
+            margin: 18px 0;
+            border-radius: 0 10px 10px 0;
+            font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        /* Mockup Containers */
+        .ui-mockup {
+            background-color: var(--surface-card);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 24px 0;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .mockup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            color: var(--accent);
+        }
+
+        .mockup-body {
+            font-family: monospace;
+            background: rgba(0,0,0,0.25);
+            padding: 16px;
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            background-color: var(--surface);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: var(--surface-card);
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #FFF;
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 4px 12px rgba(94, 53, 177, 0.4);
+        }
+
+        @media print {
+            body { background: #FFF; color: #000; }
+            .container { max-width: 100%; padding: 0; }
+            .btn-print { display: none; }
+            .card, .ui-mockup, table { border-color: #CCC; background: #FFF; color: #000; }
+            .mockup-body { background: #F5F5F5; color: #000; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="badge">Official Comprehensive Academic Manual</span>
+        <h1>ModuMath Technical Manual & Field Guide</h1>
+        <div class="subtitle">Complete Unit-by-Unit Mathematical Explanations, Step Derivations & Pictorial Interface Blueprints</div>
+        <div class="meta-info">
+            <span><strong>Version:</strong> 1.1.0-Pro</span>
+            <span><strong>Developer:</strong> Hafizdeen Mohammed</span>
+            <span><strong>Curriculum:</strong> WASSCE Core & Elective Mathematics / Discrete Mathematics</span>
+        </div>
+        <button class="btn-print" onclick="window.print()">🖨️ Print / Save as PDF Document</button>
+    </header>
+
+    <h2>1. Introduction & Pedagogical Architecture</h2>
+    <div class="card">
+        <p><strong>ModuMath</strong> is an offline-first mobile learning laboratory engineered to bridge the conceptual chasm between abstract algebraic number theory and practical computational intuition. Designed specifically in alignment with the <strong>West African Examinations Council (WAEC / WASSCE)</strong> Core and Elective Mathematics syllabi as well as university-level discrete mathematics curricula, ModuMath replaces rote memorization with dynamic visualization, constructive proofs, and interactive sandboxes.</p>
+    </div>
+
+    <h2>2. Unit-by-Unit Comprehensive Curriculum Breakdown</h2>
+
+    <!-- UNIT 1 -->
+    <div class="card">
+        <h3>Unit 1: Number Sensing, Divisibility & Prime Numbers</h3>
+        <p><strong>Theoretical Definition:</strong> An integer <em>p &gt; 1</em> is prime if its only positive divisors are 1 and <em>p</em>. The Fundamental Theorem of Arithmetic guarantees unique prime power decomposition for every positive integer.</p>
+        <div class="formula-box">Fundamental Theorem: n = p₁^(a₁) × p₂^(a₂) × ... × p_k^(a_k)</div>
+
+        <h4>Step-by-Step Computational Example:</h4>
+        <p><strong>Problem:</strong> Determine if 137 is prime using trial division.</p>
+        <ul>
+            <li><strong>Step 1:</strong> Calculate limit: &lfloor;&radic;137&rfloor; = 11 (since 11² = 121 &le; 137 &lt; 144).</li>
+            <li><strong>Step 2:</strong> Test primes &le; 11: {2, 3, 5, 7, 11}.</li>
+            <li><strong>Step 3:</strong> 137 is not divisible by 2 (odd), 3 (sum=11), 5 (ends in 7), 7 (137=7×19+4), or 11 (137=11×12+5).</li>
+            <li><strong>Step 4:</strong> Conclusion: 137 is <strong>PRIME</strong>.</li>
+        </ul>
+
+        <div class="ui-mockup">
+            <div class="mockup-header">
+                <span>📱 PICTORIAL APP INTERFACE: UNIT 1 PRIME CHECKER</span>
+                <span>STATE: ACTIVE</span>
+            </div>
+            <div class="mockup-body">
++-------------------------------------------------------------+
+| 🔍 PRIME CHECKER & GRID INSPECTOR                           |
++-------------------------------------------------------------+
+| Enter integer n: [ 137                 ] [✖ CLEAR]          |
+| [ ⚡ TEST PRIMALITY ]                  [ 🗑️ CLEAR ALL ]     |
++-------------------------------------------------------------+
+| VERDICT: ✅ 137 IS A PRIME NUMBER!                          |
+| Divisors: { 1, 137 }  | Trial Division Limit: √137 ≈ 11.7   |
+|                                                             |
+| ● ● ● ● ● ● ● ● ● ● ●  <-- Interactive Dot Array Grid       |
+| ● ● ● ● ● ● ● ● ● ● ●      (Demonstrating non-factorability |
+| ● ● ● ● ● ● ● ● ● ● ●       into rectangular matrices)      |
++-------------------------------------------------------------+
+            </div>
+        </div>
+    </div>
+
+    <!-- UNIT 2 -->
+    <div class="card">
+        <h3>Unit 2: HCF (GCD) & LCM Fundamentals</h3>
+        <p><strong>Theoretical Law:</strong> For any two positive integers <em>a</em> and <em>b</em>, the product of their HCF and LCM is identically equal to the product of the numbers.</p>
+        <div class="formula-box">HCF(a, b) × LCM(a, b) = a × b</div>
+
+        <h4>Step-by-Step Computational Example:</h4>
+        <p><strong>Problem:</strong> Find HCF and LCM of 72 and 120.</p>
+        <ul>
+            <li><strong>Step 1 (Prime Factorization):</strong> 72 = 2³ × 3², 120 = 2³ × 3¹ × 5¹.</li>
+            <li><strong>Step 2 (HCF Calculation):</strong> Minimum exponents for common primes {2, 3} &rarr; 2³ × 3¹ = <strong>24</strong>.</li>
+            <li><strong>Step 3 (LCM Calculation):</strong> Maximum exponents for all primes {2, 3, 5} &rarr; 2³ × 3² × 5¹ = <strong>360</strong>.</li>
+            <li><strong>Step 4 (Verification):</strong> 24 × 360 = 8,640 = 72 × 120. &check;</li>
+        </ul>
+
+        <div class="ui-mockup">
+            <div class="mockup-header">
+                <span>📱 PICTORIAL APP INTERFACE: UNIT 2 HCF & LCM SOLVER</span>
+                <span>STATE: ACTIVE</span>
+            </div>
+            <div class="mockup-body">
++-------------------------------------------------------------+
+| 🧮 HCF & LCM DUAL CALCULATOR                                |
++-------------------------------------------------------------+
+| Integer a: [ 72            ] [✖]  Integer b: [ 120       ] [✖]|
+| [ 🚀 SOLVE STEP-BY-STEP ]          [ 🗑️ CLEAR ALL ]         |
++-------------------------------------------------------------+
+| RESULTS:                                                    |
+| ⭐ HCF(72, 120) = 24   |   ⭐ LCM(72, 120) = 360            |
+|                                                             |
+| Prime Power Decompositions:                                 |
+| • 72  = 2³ × 3²                                             |
+| • 120 = 2³ × 3¹ × 5¹                                        |
+| HCF = 2³ × 3¹ = 24  |  LCM = 2³ × 3² × 5¹ = 360             |
++-------------------------------------------------------------+
+            </div>
+        </div>
+    </div>
+
+    <!-- UNIT 3 -->
+    <div class="card">
+        <h3>Unit 3: Euclid's Division Algorithm & Geometric Tiling</h3>
+        <p><strong>Euclid's Division Lemma:</strong> <em>a = b &middot; q + r</em> with <em>0 &le; r &lt; b</em>. Then <em>gcd(a, b) = gcd(b, r)</em>.</p>
+        <div class="formula-box">a = b × q + r &implies; gcd(a, b) = gcd(b, r)</div>
+
+        <h4>Step-by-Step Division &amp; Bézout Coefficients:</h4>
+        <p><strong>Problem:</strong> Find gcd(252, 105) and express it as a linear combination.</p>
+        <ul>
+            <li><strong>Step 1:</strong> 252 = (105 × 2) + 42</li>
+            <li><strong>Step 2:</strong> 105 = (42 × 2) + 21</li>
+            <li><strong>Step 3:</strong> 42 = (21 × 2) + 0 &rarr; Last non-zero remainder = <strong>21</strong>.</li>
+            <li><strong>Bézout Back-Substitution:</strong> 21 = 105 - (42 × 2) = 105 - [252 - (105 × 2)] × 2 = (-2)×252 + (5)×105.</li>
+        </ul>
+
+        <div class="ui-mockup">
+            <div class="mockup-header">
+                <span>📱 PICTORIAL APP INTERFACE: GEOMETRIC TILING CANVAS</span>
+                <span>STATE: ACTIVE</span>
+            </div>
+            <div class="mockup-body">
++-------------------------------------------------------------+
+| 📐 EUCLIDEAN TILING CANVAS (Dimensions: 252 × 105)          |
++-------------------------------------------------------------+
+| +--------------------+--------------------+----------+      |
+| |                    |                    |  42×42   |      |
+| |     105 × 105      |     105 × 105      |  Tile 1  |      |
+| |     Square #1      |     Square #2      +----------+      |
+| |                    |                    |  42×42   |      |
+| |                    |                    |  Tile 2  |      |
+| +--------------------+--------------------+----+-----+      |
+|                                           |21x21|           |
+|                                           +-----+           |
+| Concept: Largest square that tiles 252×105 is 21×21.        |
++-------------------------------------------------------------+
+            </div>
+        </div>
+    </div>
+
+    <!-- UNIT 4 -->
+    <div class="card">
+        <h3>Unit 4: Modular Arithmetic & Residue Systems</h3>
+        <p><strong>Congruence Definition:</strong> <em>a &equiv; b (mod m) &iff; m | (a - b)</em>.</p>
+        <div class="formula-box">a ≡ b (mod m) ⟺ m | (a - b)</div>
+
+        <div class="ui-mockup">
+            <div class="mockup-header">
+                <span>📱 PICTORIAL APP INTERFACE: MODULAR ROTARY CLOCK</span>
+                <span>STATE: ACTIVE</span>
+            </div>
+            <div class="mockup-body">
++-------------------------------------------------------------+
+| ⏰ MODULAR CLOCK ROTARY DIAL (Modulo 7)                      |
++-------------------------------------------------------------+
+|                              0                              |
+|                       6            1                        |
+|                    5        [🎯 4]       2                  |
+|                          4          3                       |
+|                                                             |
+| Sequence: 0 ➔ (+9 hops) ➔ Lands on 2 ➔ (-5 hops) ➔ Lands on 4
+| Residue Class [4]₇ = { ..., -10, -3, 4, 11, 18, 25, ... }    |
++-------------------------------------------------------------+
+            </div>
+        </div>
+    </div>
+
+    <!-- UNIT 5 -->
+    <div class="card">
+        <h3>Unit 5: Linear Congruence Equations (ax ≡ b mod m)</h3>
+        <p><strong>Solvability Theorem:</strong> Solutions exist if and only if <em>d = gcd(a, m)</em> divides <em>b</em>. If so, exactly <em>d</em> mutually incongruent solutions exist.</p>
+        <div class="formula-box">General Solution: x_k = x₀ + k × (m / d), for k ∈ {0, 1, ..., d-1}</div>
+
+        <h4>Step-by-Step Complete Solution:</h4>
+        <p><strong>Problem:</strong> Solve 6x &equiv; 9 (mod 15).</p>
+        <ul>
+            <li><strong>Step 1:</strong> d = gcd(6, 15) = 3. Since 3 | 9, exactly 3 solutions exist!</li>
+            <li><strong>Step 2:</strong> Simplify by dividing by 3 &rarr; 2x &equiv; 3 (mod 5).</li>
+            <li><strong>Step 3:</strong> Modular inverse of 2 mod 5 is 3 (since 2×3 = 6 &equiv; 1 mod 5).</li>
+            <li><strong>Step 4:</strong> Base root x₀ &equiv; 3 × 3 = 9 &equiv; <strong>4</strong> (mod 5).</li>
+            <li><strong>Step 5:</strong> Generate all 3 solutions: x = 4 + 5k &rarr; {4, 9, 14} (mod 15).</li>
+        </ul>
+
+        <div class="ui-mockup">
+            <div class="mockup-header">
+                <span>📱 PICTORIAL APP INTERFACE: LINEAR CONGRUENCE SOLVER</span>
+                <span>STATE: ACTIVE</span>
+            </div>
+            <div class="mockup-body">
++-------------------------------------------------------------+
+| 🎯 LINEAR CONGRUENCE SOLVER                                 |
++-------------------------------------------------------------+
+| a: [ 6   ] [✖]    b: [ 9   ] [✖]    m: [ 15  ] [✖]          |
+| [ ⚡ SOLVE CONGRUENCE ]             [ 🗑️ CLEAR ALL ]        |
++-------------------------------------------------------------+
+| ✅ gcd(6, 15) = 3 divides 9 (3 solutions guaranteed)        |
+| Simplified: 2x ≡ 3 (mod 5) ➔ x₀ = 4                         |
+| SOLUTION SET: x ∈ { 4, 9, 14 } (mod 15)                     |
+| • Check 1: 6 × 4  = 24  ≡ 9 (mod 15) ✅                     |
+| • Check 2: 6 × 9  = 54  ≡ 9 (mod 15) ✅                     |
+| • Check 3: 6 × 14 = 84  ≡ 9 (mod 15) ✅                     |
++-------------------------------------------------------------+
+            </div>
+        </div>
+    </div>
+
+    <!-- UNITS 6 TO 11 SUMMARY TABLE -->
+    <h2>3. Advanced Units Summary (Units 6 to 11)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Unit</th>
+                <th>Core Theorem / Formula</th>
+                <th>Application</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Unit 6: Chinese Remainder Theorem</strong></td>
+                <td>x &equiv; &sum; aᵢ &middot; Mᵢ &middot; yᵢ (mod M)</td>
+                <td>Multi-gear synchronization, large modulus decomposition</td>
+            </tr>
+            <tr>
+                <td><strong>Unit 7: Primitive Roots &amp; Discrete Log</strong></td>
+                <td>order_p(g) = p - 1</td>
+                <td>Diffie-Hellman cryptographic groups, cyclic generators</td>
+            </tr>
+            <tr>
+                <td><strong>Unit 8: RSA Cryptosystem</strong></td>
+                <td>C = Mᵉ mod n | M = Cᵈ mod n</td>
+                <td>Public-key encryption, digital signatures</td>
+            </tr>
+            <tr>
+                <td><strong>Unit 9: Diffie-Hellman Protocol</strong></td>
+                <td>K = (gᵇ)ᵃ mod p = gᵃᵇ mod p</td>
+                <td>Secure key establishment over untrusted networks</td>
+            </tr>
+            <tr>
+                <td><strong>Unit 10: Classical Ciphers</strong></td>
+                <td>E(x) = (ax + b) mod 26</td>
+                <td>Caesar &amp; Affine historical encryption analysis</td>
+            </tr>
+            <tr>
+                <td><strong>Unit 11: Euler's Totient &phi;(n)</strong></td>
+                <td>&phi;(n) = n &middot; &prod; (1 - 1/p)</td>
+                <td>RSA key pair validation, coprime counting</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

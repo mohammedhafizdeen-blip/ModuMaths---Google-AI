@@ -1,0 +1,6 @@
+{
+  "name": "ModuMath",
+  "description": "Offline-first modular mathematics learning app with dynamic practice sessions and calculators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
